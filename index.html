@@ -64,6 +64,9 @@ h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); max-width: 18ch; }
 .names { margin-top: 0.7rem; font-size: clamp(1.3rem, 1rem + 1.5vw, 2.05rem); font-weight: 600; line-height: 1.28; letter-spacing: -0.02em; max-width: 34ch; }
 .names em { font-style: normal; color: var(--cobalt); }
 
+.amazon { background: var(--white); }
+.amazon .names a { text-decoration-color: var(--tag); text-decoration-thickness: 0.14em; }
+.amazon .names a:hover { color: var(--cobalt); }
 .steps { margin: 2.6rem 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2rem; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; align-items: start; }
 .steps li::before { content: counter(s); font-size: 2.6rem; font-weight: 800; line-height: 0.9; color: var(--cobalt); letter-spacing: -0.04em; }
@@ -173,6 +176,31 @@ footer p + p { margin-top: 0.7rem; }
   </div>
 </section>
 
+<section class="amazon">
+  <div class="wrap">
+    <h2>Lo más buscado, en Amazon</h2>
+    <p class="intro">Atajos a los productos de los que tratan nuestros avisos. Cada enlace abre la búsqueda en Amazon.es. En calidad de Afiliado de Amazon, DropWatch obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables; a ti no te cuesta nada.</p>
+    <div class="shelf">
+      <div>
+        <h3>Consolas y juegos</h3>
+        <p class="names"><a href="https://www.amazon.es/s?k=PlayStation+5+Slim&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">PlayStation 5 Slim</a>, <a href="https://www.amazon.es/s?k=PlayStation+5+Pro&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">PlayStation 5 Pro</a>, <a href="https://www.amazon.es/s?k=Mando+DualSense&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Mando DualSense</a>, <a href="https://www.amazon.es/s?k=PlayStation+Portal&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">PlayStation Portal</a>, <a href="https://www.amazon.es/s?k=Nintendo+Switch+2&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Nintendo Switch 2</a>, <a href="https://www.amazon.es/s?k=Meta+Quest+3&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Meta Quest 3</a>.</p>
+      </div>
+      <div>
+        <h3>Cartas y LEGO</h3>
+        <p class="names"><a href="https://www.amazon.es/s?k=Cartas+Pok%C3%A9mon&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Cartas Pokémon</a>, <a href="https://www.amazon.es/s?k=Cartas+One+Piece&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Cartas One Piece</a>, <a href="https://www.amazon.es/s?k=Cartas+Lorcana&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Cartas Lorcana</a>, <a href="https://www.amazon.es/s?k=LEGO+Star+Wars&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">LEGO Star Wars</a>, <a href="https://www.amazon.es/s?k=LEGO+Technic&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">LEGO Technic</a>, <a href="https://www.amazon.es/s?k=LEGO+Icons&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">LEGO Icons</a>.</p>
+      </div>
+      <div>
+        <h3>Bicis y deporte</h3>
+        <p class="names"><a href="https://www.amazon.es/s?k=Bicicleta+de+monta%C3%B1a&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Bicicleta de montaña</a>, <a href="https://www.amazon.es/s?k=Bicicleta+de+carretera&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Bicicleta de carretera</a>, <a href="https://www.amazon.es/s?k=Patinete+el%C3%A9ctrico&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Patinete eléctrico</a>, <a href="https://www.amazon.es/s?k=Ciclocomputador+Garmin&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Ciclocomputador Garmin</a>, <a href="https://www.amazon.es/s?k=Reloj+Garmin+Forerunner&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Reloj Garmin Forerunner</a>, <a href="https://www.amazon.es/s?k=Pala+de+p%C3%A1del&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Pala de pádel</a>.</p>
+      </div>
+      <div>
+        <h3>Electrónica y hogar</h3>
+        <p class="names"><a href="https://www.amazon.es/s?k=AirPods+Pro&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">AirPods Pro</a>, <a href="https://www.amazon.es/s?k=Auriculares+Sony+WH-1000XM&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Auriculares Sony WH-1000XM</a>, <a href="https://www.amazon.es/s?k=Apple+Watch&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Apple Watch</a>, <a href="https://www.amazon.es/s?k=iPad&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">iPad</a>, <a href="https://www.amazon.es/s?k=Robot+aspirador&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Robot aspirador</a>, <a href="https://www.amazon.es/s?k=Freidora+de+aire&amp;tag=dropwatch08-21" rel="sponsored noopener" target="_blank">Freidora de aire</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="limits">
   <div class="wrap">
     <h2>Lo que DropWatch no hace</h2>
@@ -199,8 +227,8 @@ footer p + p { margin-top: 0.7rem; }
 
 <footer>
   <div class="wrap">
-    <p>DropWatch es un proyecto independiente. No pertenece a ninguna de las tiendas o páginas nombradas ni colabora con ellas; sus nombres son marcas de sus dueños.</p>
-    <p>Esta página no usa cookies ni analítica, y no carga nada de otros servidores.</p>
+    <p>DropWatch es un proyecto independiente. No pertenece a ninguna de las tiendas o páginas nombradas; sus nombres son marcas de sus dueños. Participa en el Programa de Afiliados de Amazon EU: los enlaces a Amazon.es de esta página son enlaces de afiliado.</p>
+    <p>Esta página no usa cookies ni analítica, y no carga nada de otros servidores. Al abrir un enlace a Amazon, se aplican las cookies y condiciones de Amazon.</p>
   </div>
 </footer>
 
