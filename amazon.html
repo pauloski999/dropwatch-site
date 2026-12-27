@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; base-uri 'none'">
+<title>DropWatch: abrir en Amazon</title>
+<style>
+@font-face { font-family: "Bricolage"; src: url("bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; align-content: center; background: #2340E0; color: #fff; font: 400 1.1rem/1.5 "Bricolage", "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+main { width: min(100% - 2.5rem, 30rem); margin-inline: auto; padding-block: 2.5rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: inherit; text-decoration: none; }
+.brand i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #FFD338; box-shadow: 0 0 0 0.3rem rgb(255 211 56 / 0.28); }
+h1 { margin: 2.2rem 0 0; font-size: clamp(2rem, 1.2rem + 4vw, 2.9rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; overflow-wrap: anywhere; }
+#go { display: block; margin-top: 1.8rem; background: #FFD338; color: #0C1440; text-align: center; text-decoration: none; font-weight: 700; font-size: 1.2rem; padding: 1.05rem 1.2rem; border-radius: 0.7rem; }
+#go:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+p { margin: 1.4rem 0 0; color: #DCE2FF; font-size: 0.98rem; }
+p a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="./"><i aria-hidden="true"></i>DropWatch</a>
+  <h1 id="what">Este enlace no está completo</h1>
+  <a id="go" href="./" rel="sponsored noopener">Ir a DropWatch</a>
+  <p id="note">Ábrelo de nuevo desde el aviso.</p>
+  <p>En calidad de Afiliado de Amazon, DropWatch obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. A ti no te cuesta nada. <a href="./">Qué es DropWatch</a></p>
+</main>
+<script>
+// Everything comes from the part of the address after #. It is shown as text, and the button only ever leads to www.amazon.es with our own affiliate id.
+const TAG = 'dropwatch08-21';
+try {
+  const p = new URLSearchParams(location.hash.slice(1)), q = (p.get('q') ?? '').replace(/\s+/g, ' ').trim().slice(0, 80), u = p.get('u');
+  const go = document.getElementById('go'), what = document.getElementById('what'), note = document.getElementById('note');
+  if (u) {
+    const x = new URL(u);
+    if (x.origin === 'https://www.amazon.es' && x.searchParams.get('tag') === TAG) { go.href = x.href; go.textContent = 'Ver en Amazon.es'; what.textContent = 'El producto del aviso'; note.textContent = 'El precio puede haber cambiado: compruébalo en Amazon antes de comprar.'; }
+  } else if (q) {
+    go.href = 'https://www.amazon.es/s?' + new URLSearchParams({ k: q, tag: TAG }); go.textContent = 'Buscar en Amazon.es'; what.textContent = q; note.textContent = 'Compara el precio con el del aviso antes de comprar.';
+  }
+} catch {}
+</script>
+</body>
+</html>
