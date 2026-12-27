@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DropWatch: avisos de stock y de precios en tiendas españolas</title>
+<meta name="description" content="DropWatch vigila 43 tiendas españolas y te escribe por Telegram o Discord cuando vuelve el stock de una consola o de una caja de cartas, o cuando un precio cae mucho más de lo normal.">
+<meta property="og:title" content="DropWatch">
+<meta property="og:description" content="Avisos de stock y de precios en tiendas españolas, por Telegram o Discord.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340E0'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFD338'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Bricolage"; src: url("bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --cobalt: #2340E0; --cobalt-deep: #1A31B8; --ink: #0C1440; --tag: #FFD338; --paper: #F4F6FB; --white: #fff; --red: #D92D3A; --soft: #5A638C;
+  --font: "Bricolage", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --step: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 var(--step)/1.55 var(--font); color: var(--ink); background: var(--paper); }
+a { color: inherit; text-underline-offset: 0.18em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--tag); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; }
+p { margin: 0; }
+
+/* Hero */
+.hero { background: var(--cobalt); color: var(--white); padding-block: 1.5rem clamp(3rem, 8vw, 6rem); overflow: hidden; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+.brand i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--tag); box-shadow: 0 0 0 0.3rem rgb(255 211 56 / 0.28); }
+.hero-grid { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); margin-top: clamp(2.5rem, 7vw, 5rem); align-items: start; }
+h1 { font-size: clamp(2.9rem, 1.4rem + 7.4vw, 6.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; }
+.lede { margin-top: 1.6rem; max-width: 30ch; font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.55rem); line-height: 1.35; color: #DCE2FF; }
+.invite { margin-top: 2rem; display: inline-block; background: var(--tag); color: var(--ink); padding: 0.85rem 1.15rem; border-radius: 0.6rem; font-weight: 600; max-width: 34ch; line-height: 1.35; }
+
+/* The alerts, as they arrive in a chat */
+.chat { display: grid; gap: 0.7rem; justify-items: start; }
+.chat-note { font-size: 0.92rem; color: #C6CEFF; margin-bottom: 0.2rem; }
+.msg { background: var(--white); color: var(--ink); border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; padding: 0.8rem 1rem 0.85rem; max-width: 27rem; font-size: 0.98rem; line-height: 1.42; box-shadow: 0 0.6rem 1.6rem rgb(8 16 70 / 0.28); opacity: 0; transform: translateY(0.9rem) scale(0.97); transform-origin: left bottom; animation: arrive 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
+.msg:nth-of-type(1) { animation-delay: 0.35s; }
+.msg:nth-of-type(2) { animation-delay: 1.25s; margin-left: clamp(0rem, 4vw, 2.2rem); }
+.msg:nth-of-type(3) { animation-delay: 2.15s; }
+.msg b { font-weight: 700; }
+.msg span { display: block; }
+.msg .btn { margin-top: 0.6rem; background: #E9EDFF; color: var(--cobalt-deep); text-align: center; border-radius: 0.55rem; padding: 0.45rem 0.6rem; font-weight: 600; font-size: 0.93rem; }
+@keyframes arrive { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .msg { animation: none; opacity: 1; transform: none; } }
+
+/* Sections */
+section { padding-block: clamp(3.2rem, 7vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); max-width: 18ch; }
+.intro { margin-top: 1.1rem; max-width: 58ch; color: var(--soft); }
+
+.kinds { margin-top: 2.6rem; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.kind { display: grid; gap: 0.5rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid #C9D0EA; }
+.kind h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); letter-spacing: -0.02em; line-height: 1.1; }
+.kind p { max-width: 56ch; }
+.kind small { display: block; margin-top: 0.45rem; font-size: 0.93rem; color: var(--soft); }
+
+.shops { background: var(--white); }
+.shelf { margin-top: 2.4rem; display: grid; gap: 2.4rem; }
+.shelf h3 { font-size: 1.1rem; letter-spacing: 0; font-weight: 600; color: var(--soft); line-height: 1.3; }
+.names { margin-top: 0.7rem; font-size: clamp(1.3rem, 1rem + 1.5vw, 2.05rem); font-weight: 600; line-height: 1.28; letter-spacing: -0.02em; max-width: 34ch; }
+.names em { font-style: normal; color: var(--cobalt); }
+
+.steps { margin: 2.6rem 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; align-items: start; }
+.steps li::before { content: counter(s); font-size: 2.6rem; font-weight: 800; line-height: 0.9; color: var(--cobalt); letter-spacing: -0.04em; }
+.steps h3 { font-size: 1.3rem; letter-spacing: -0.015em; line-height: 1.2; }
+.steps p { margin-top: 0.35rem; max-width: 46ch; }
+
+.limits { background: var(--ink); color: var(--white); }
+.limits .intro { color: #B8C0EA; }
+.limits ul { margin: 2.4rem 0 0; padding: 0; list-style: none; display: grid; gap: 1.6rem 3rem; }
+.limits li { padding-left: 1.4rem; border-left: 4px solid var(--tag); }
+.limits strong { display: block; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.limits li p { margin-top: 0.4rem; color: #C9D0F2; max-width: 44ch; }
+
+.faq details { border-bottom: 1px solid #C9D0EA; padding-block: 1.1rem; max-width: 46rem; }
+.faq details:first-of-type { margin-top: 2.2rem; border-top: 2px solid var(--ink); }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--cobalt); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin-top: 0.7rem; max-width: 58ch; }
+
+footer { padding-block: 2.5rem 3.5rem; font-size: 0.93rem; color: var(--soft); }
+footer p { max-width: 70ch; }
+footer p + p { margin-top: 0.7rem; }
+
+@media (min-width: 56rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .chat { margin-top: 0.8rem; }
+  .kind { grid-template-columns: 17rem 1fr; }
+  .shelf { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .limits ul { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>DropWatch</div>
+    <div class="hero-grid">
+      <div>
+        <h1>Cuando vuelve el stock, te llega un mensaje.</h1>
+        <p class="lede">DropWatch vigila 43 tiendas españolas y te escribe por Telegram o Discord cuando reaparece lo que buscas, o cuando un precio cae mucho más de lo normal.</p>
+        <p class="invite">Se entra por invitación. Pide tu enlace a quien te habló de DropWatch.</p>
+      </div>
+      <div class="chat" aria-label="Ejemplos de alertas">
+        <p class="chat-note">Ejemplos de alertas. Por ahora llegan en inglés.</p>
+        <p class="msg"><span><b>🟢 PS5 Slim Digital · 449 €</b></span><span>MediaMarkt</span><span>📦 Arrives by Mon 4 Jan</span><span class="btn">🛒 Open at MediaMarkt</span></p>
+        <p class="msg"><span><b>🚨 Possible price error</b></span><span>Bicicleta de carretera, talla M</span><span>💶 189 € · usually 1249 € · 84% less</span><span>⚠️ The shop may cancel the order.</span><span class="btn">🛒 Open at the shop</span></p>
+        <p class="msg"><span><b>🅰️ AMAZON · 🔥 Getting votes fast: 512°</b></span><span>Auriculares con cancelación de ruido</span><span>💶 79 €</span><span>ℹ️ From Chollometro. Read the comments first.</span></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Tres tipos de aviso</h2>
+    <p class="intro">Eliges qué productos te interesan. El resto del tiempo, DropWatch no te escribe.</p>
+    <div class="kinds">
+      <div class="kind">
+        <h3>Vuelve el stock</h3>
+        <div><p>Consolas, mandos y cajas de cartas que se agotan en minutos. El aviso lleva el precio, la fecha de entrega cuando la tienda la muestra, y un botón que abre la página del producto.</p>
+        <small>PlayStation 5, Nintendo Switch 2, Pokémon, One Piece y Lorcana. Cada tienda se revisa cada 10 a 60 segundos.</small></div>
+      </div>
+      <div class="kind">
+        <h3>Posible error de precio</h3>
+        <div><p>DropWatch guarda el precio de más de 100.000 productos y avisa cuando uno cuesta al menos un 70 % menos de lo habitual. El precio «antes» que anuncia la propia tienda nunca decide: cuenta lo que el producto ha costado de verdad.</p>
+        <small>Bicicletas, deporte, electrónica, juguetes y hogar. Cada tienda se revisa cada 30 minutos.</small></div>
+      </div>
+      <div class="kind">
+        <h3>Chollos que publica la gente</h3>
+        <div><p>Las ofertas que suben muy rápido en Chollometro, y las de Amazon en mydealz y Dealabs. El aviso enlaza a la publicación original, para que leas los comentarios antes de comprar.</p>
+        <small>Se revisan cada 5 minutos.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shops">
+  <div class="wrap">
+    <h2>Las tiendas que vigila</h2>
+    <p class="intro">Solo se lee lo que cada tienda publica para cualquiera, despacio y respetando sus normas para programas. Si una tienda dice que no, DropWatch la deja en paz.</p>
+    <div class="shelf">
+      <div>
+        <h3>Stock, 22 tiendas</h3>
+        <p class="names">MediaMarkt, El Corte Inglés, Hipercor, GAME, Carrefour, PcComponentes, Movistar, Phone House, Xtralife, Wakkap, PlayStation, <em>y once tiendas de cartas:</em> Drim, Pokemillon, CardZone, El Chiringuito, Hykercardhouse, EpicDeck, FreakCorp, CardsHunters, Otakuya, Geekkaos, Zavers.</p>
+      </div>
+      <div>
+        <h3>Precios, 21 tiendas</h3>
+        <p class="names"><em>Bicis y patinetes:</em> Santafixie, Littium, Urbanbiker, Mammoth Bikes, KuKirin. <em>Deporte:</em> Forum Sport, StreetPadel, Bikila, Boomfit, Singular Wod. <em>Electrónica:</em> Energy Sistem, Newskill, Prixton. <em>Juguetes:</em> Toy Planet, Kamuabu, Injusa, Nobodinoz. <em>Hogar:</em> Electrocosto, Hannun, Taurus, Morfeo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cómo se usa</h2>
+    <ol class="steps">
+      <li><div><h3>Entras con una invitación</h3><p>Abres el enlace que te pasan y el bot de Telegram te da la bienvenida. En Discord, los avisos llegan a un canal.</p></div></li>
+      <li><div><h3>Dices qué quieres</h3><p>Eliges productos de la lista, o pegas el enlace de un producto de una tienda que DropWatch sabe leer.</p></div></li>
+      <li><div><h3>Recibes el aviso y compras tú</h3><p>El mensaje abre la página de la tienda. Pagas allí, con tu cuenta y tu tarjeta, como siempre.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="limits">
+  <div class="wrap">
+    <h2>Lo que DropWatch no hace</h2>
+    <p class="intro">Otros bots prometen comprar por ti. Este avisa, y nada más.</p>
+    <ul>
+      <li><strong>No paga por ti</strong><p>Nunca escribe una tarjeta ni pulsa el botón de pagar. La compra es siempre tuya.</p></li>
+      <li><strong>No guarda datos de pago</strong><p>No pide tu tarjeta ni las contraseñas de tus tiendas.</p></li>
+      <li><strong>No se salta los bloqueos de las tiendas</strong><p>No resuelve captchas, no usa cuentas falsas y no esquiva las colas.</p></li>
+      <li><strong>No garantiza el pedido</strong><p>Una tienda puede cancelar un pedido hecho a un precio erróneo. Cada aviso de ese tipo lo recuerda.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Cuánto cuesta?</summary><p>Nada. Ahora mismo es un proyecto pequeño, para un grupo de amigos.</p></details>
+    <details><summary>¿Seré el primero en enterarme?</summary><p>No siempre. Cada tienda se revisa cada pocos segundos o minutos, y las ofertas publicadas por otras personas llegan después de que alguien las publique.</p></details>
+    <details><summary>¿Por qué no aparece una tienda?</summary><p>Porque no deja que la lean programas, o porque todavía no se ha añadido. DropWatch no fuerza la entrada en ninguna.</p></details>
+    <details><summary>¿Puedo dejar de recibir avisos?</summary><p>Sí. En Telegram, /pause los detiene y /leave borra tu cuenta del bot.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>DropWatch es un proyecto independiente. No pertenece a ninguna de las tiendas o páginas nombradas ni colabora con ellas; sus nombres son marcas de sus dueños.</p>
+    <p>Esta página no usa cookies ni analítica, y no carga nada de otros servidores.</p>
+  </div>
+</footer>
+
+</body>
+</html>
